@@ -1,29 +1,47 @@
 /* ==========================================================================
-   Weather Dashboard — "Observatory" theme
-   A weather-instrument aesthetic: dusk sky, brass dial accents,
-   instrument-readout typography for data, glass panels.
+   Weather Dashboard — "Canopy" theme
+   A forest / nature aesthetic, with light and dark variants toggled via
+   the data-theme attribute on <html> (set by the useTheme hook).
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
 
-:root {
-  /* Color tokens */
-  --bg-deep: #0b1220;
-  --bg-deep-2: #121a2e;
+:root[data-theme="dark"] {
+  --bg-deep: #0a1510;
+  --bg-deep-2: #0f2019;
   --panel: rgba(255, 255, 255, 0.05);
   --panel-border: rgba(255, 255, 255, 0.10);
   --panel-strong: rgba(255, 255, 255, 0.08);
 
-  --accent-gold: #e8b04b;
-  --accent-gold-dim: #b8873a;
-  --accent-sky: #6ea8fe;
-  --accent-teal: #7dd3c0;
+  --accent-gold: #6fcf7f;
+  --accent-gold-dim: #4f9e5c;
+  --accent-sky: #8fd9c4;
+  --accent-teal: #a3d977;
 
-  --text-primary: #eef1f8;
-  --text-muted: #97a0b8;
-  --text-faint: #5f6883;
+  --text-primary: #edf3ee;
+  --text-muted: #9bae9f;
+  --text-faint: #5f7466;
+}
 
-  /* Type scale */
+:root[data-theme="light"] {
+  --bg-deep: #f4faf5;
+  --bg-deep-2: #e8f3ea;
+  --panel: rgba(0, 0, 0, 0.03);
+  --panel-border: rgba(0, 0, 0, 0.10);
+  --panel-strong: rgba(0, 0, 0, 0.05);
+
+  --accent-gold: #2f9e46;
+  --accent-gold-dim: #1f7a33;
+  --accent-sky: #2a8f78;
+  --accent-teal: #5b9e2f;
+
+  --text-primary: #16241a;
+  --text-muted: #4c5f4f;
+  --text-faint: #7c8c7e;
+}
+
+:root {
+  /* Type scale — shared across both themes */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -49,28 +67,24 @@ body {
   font-family: var(--font-body);
   color: var(--text-primary);
   background:
-    radial-gradient(60vw 40vh at 85% -10%, rgba(232, 176, 75, 0.10), transparent 60%),
-    radial-gradient(50vw 50vh at 10% 110%, rgba(110, 168, 254, 0.10), transparent 60%),
+    radial-gradient(60vw 40vh at 85% -10%, rgba(111, 207, 127, 0.10), transparent 60%),
+    radial-gradient(50vw 50vh at 10% 110%, rgba(143, 217, 196, 0.10), transparent 60%),
     linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
 
-  /* Center everything by default, regardless of how the JSX nests things */
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-/* Anything meant to be a full-width bar (currently just the nav) opts out
-   of the shrink-to-content centering above and stretches instead */
 nav {
   align-self: stretch;
   width: 100%;
 }
 
-/* If your root React render target is a <div id="root"> wrapping
-   everything, center that too so it behaves the same as body */
 #root {
   display: flex;
   flex-direction: column;
@@ -78,7 +92,7 @@ nav {
   width: 100%;
 }
 
-/* Faint starfield texture, purely decorative */
+/* Faint decorative texture — quieted down in light mode via opacity */
 body::before {
   content: '';
   position: fixed;
@@ -86,13 +100,17 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.35), transparent),
-    radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.25), transparent),
-    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,0.20), transparent),
-    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.30), transparent),
-    radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,0.15), transparent);
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.30), transparent),
+    radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.22), transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(163,217,119,0.25), transparent),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.28), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,0.14), transparent);
   background-size: 100% 100%;
   opacity: 0.6;
+}
+
+:root[data-theme="light"] body::before {
+  opacity: 0.15;
 }
 
 a {
@@ -105,7 +123,7 @@ button, select {
 }
 
 /* ==========================================================================
-   Navbar — instrument panel strip
+   Navbar
    ========================================================================== */
 
 nav {
@@ -114,6 +132,7 @@ nav {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 16px;
   padding: 22px 24px;
   border-bottom: 1px solid var(--panel-border);
   background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
@@ -158,10 +177,17 @@ nav a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Optional: give the active link this class in Navbar.jsx for a filled state */
 nav a.active {
   color: var(--bg-deep);
   background: var(--accent-gold);
+}
+
+/* Theme toggle button in the navbar — smaller than the main action buttons */
+nav > button {
+  margin: 0;
+  min-width: unset;
+  padding: 8px 16px;
+  font-size: 0.75rem;
 }
 
 /* ==========================================================================
@@ -179,7 +205,6 @@ h1 {
   margin: 56px auto 8px;
 }
 
-/* Tick-mark rule under the main heading, like an instrument scale */
 h1::after {
   content: '';
   display: block;
@@ -197,7 +222,7 @@ h1::after {
 }
 
 /* ==========================================================================
-   Controls — city select + unit toggle, styled like instrument switches
+   Controls — city select + unit toggle
    ========================================================================== */
 
 select,
@@ -254,8 +279,8 @@ select:hover {
 }
 
 button:hover {
-  background: #f0bd66;
-  box-shadow: 0 8px 24px -8px rgba(232, 176, 75, 0.5);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 24px -8px rgba(111, 207, 127, 0.5);
 }
 
 select:focus-visible,
@@ -265,11 +290,9 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Weather card — the centerpiece, with a decorative dial behind the temp
+   Weather card
    ========================================================================== */
 
-/* If Home.jsx doesn't already wrap the city/temp/humidity block in a div,
-   wrap it in <div className="weather-card"> ... </div> to get this panel. */
 .weather-card {
   position: relative;
   z-index: 1;
@@ -285,7 +308,6 @@ button:focus-visible {
   overflow: hidden;
 }
 
-/* Decorative barometer dial, purely CSS, sitting behind the content */
 .weather-card::before {
   content: '';
   position: absolute;
@@ -297,7 +319,7 @@ button:focus-visible {
   border-radius: 50%;
   background:
     repeating-conic-gradient(
-      rgba(232, 176, 75, 0.10) 0deg 2deg,
+      rgba(111, 207, 127, 0.10) 0deg 2deg,
       transparent 2deg 12deg
     );
   mask-image: radial-gradient(circle, black 55%, transparent 72%);
@@ -310,7 +332,6 @@ button:focus-visible {
   z-index: 1;
 }
 
-/* City name — expects an h2 in Home.jsx */
 .weather-card h2 {
   margin: 0 0 28px;
   font-family: var(--font-display);
@@ -319,8 +340,6 @@ button:focus-visible {
   letter-spacing: 0.01em;
 }
 
-/* Data rows for Temperature / Humidity / Condition.
-   Works whether they're <p> tags in sequence or wrapped individually. */
 .weather-card p {
   margin: 0;
   padding: 14px 0;
@@ -338,8 +357,6 @@ button:focus-visible {
   border-top: none;
 }
 
-/* Big monospace value styling — if you wrap the numeric value in
-   <span className="value">, it'll pick up the instrument-readout look */
 .weather-card p .value,
 .weather-card p strong {
   font-family: var(--font-mono);
@@ -349,8 +366,6 @@ button:focus-visible {
   letter-spacing: 0.02em;
 }
 
-/* Give the temperature row a little extra presence if you tag it
-   with className="temp-row" in Home.jsx */
 .weather-card .temp-row {
   border-top: none;
   padding-top: 0;
@@ -366,12 +381,11 @@ button:focus-visible {
   line-height: 1;
 }
 
-/* Humidity value tinted sky-blue, Condition tinted teal, if tagged */
 .weather-card .humidity-row .value { color: var(--accent-sky); }
 .weather-card .condition-row .value { color: var(--accent-teal); text-transform: capitalize; }
 
 /* ==========================================================================
-   About / Contact pages — simple content pages get a matching treatment
+   About / Contact pages
    ========================================================================== */
 
 main,
@@ -392,8 +406,7 @@ main h1,
 }
 
 /* ==========================================================================
-   Contact form — stack every field vertically as its own row,
-   regardless of how label/input pairs are (or aren't) wrapped in the JSX
+   Contact form
    ========================================================================== */
 
 form {
@@ -414,8 +427,6 @@ form {
   backdrop-filter: blur(14px);
 }
 
-/* If each field is wrapped in its own div/label pair, keep that grouping
-   as one flex row instead of splitting label and input apart */
 form > div {
   display: flex;
   flex-direction: column;
@@ -473,6 +484,10 @@ form button {
    ========================================================================== */
 
 @media (max-width: 560px) {
+  nav {
+    flex-wrap: wrap;
+  }
+
   nav ul {
     flex-wrap: wrap;
     justify-content: center;

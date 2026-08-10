@@ -1,6 +1,6 @@
 import axios from "axios";
 import {useState, useEffect} from "react";
-const apiKey="730470b3141e6a3a4b65c9538d35a19d";
+const apiKey="65941cb1d0f5a3771686fdd84e74362b";
 
 function Home(){
     const[city, setCity]=useState("Kathmandu");
